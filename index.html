@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallyu | Waiting List</title>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    
+    <style>
+        body { margin: 0; background: #0f0c29; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; text-align: center; }
+        .card { background: rgba(255, 255, 255, 0.05); padding: 50px; border-radius: 30px; border: 1px solid #ff0080; }
+        h1 { font-size: 3rem; background: linear-gradient(45deg, #ff0080, #7928ca); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        input { padding: 15px; border-radius: 25px; border: none; width: 250px; outline: none; }
+        button { padding: 15px 30px; border-radius: 25px; border: none; background: #ff0080; color: white; font-weight: bold; cursor: pointer; margin-left: 10px; }
+        button:hover { background: #7928ca; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Hallyu</h1>
+        <p>A nova casa dos fãs de dorama. Chegamos em breve.</p>
+        <input type="email" id="emailUser" placeholder="Digite seu e-mail...">
+        <button onclick="enviar()">Entrar na Lista</button>
+        <p id="feedback"></p>
+    </div>
+
+    <script>
+        // === COLE AS SUAS CONFIGURAÇÕES AQUI EMBAIXO ===
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY",
+            authDomain: "hallyu-app.firebaseapp.com",
+            projectId: "hallyu-app",
+            storageBucket: "hallyu-app.firebasestorage.app",
+            messagingSenderId: "368911734904",
+            appId: "1:368911734904:web:c4e0d880227fa18300f58d",
+            measurementId: "G-BFYP03DXEB"
+        };
+        // ==============================================
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function enviar() {
+            const email = document.getElementById('emailUser').value;
+            const feedback = document.getElementById('feedback');
+
+            if(email) {
+                db.collection("leads").add({
+                    email: email,
+                    data: new Date()
+                })
+                .then(() => {
+                    feedback.innerText = "Sucesso! Você está na lista.";
+                    document.getElementById('emailUser').value = "";
+                })
+                .catch(() => {
+                    feedback.innerText = "Erro ao salvar. Verifique se o Firestore está em 'Modo de Teste'.";
+                });
+            }
+        }
+    </script>
+</body>
+</html>
